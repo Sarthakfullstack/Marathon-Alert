@@ -57,7 +57,7 @@ class LectureBreakGuardApp(ctk.CTk):
 
         title = ctk.CTkLabel(
             title_box,
-            text="🎓 LectureBreakGuard",
+            text="🎓 Marathon Alert",
             font=ctk.CTkFont(family="Segoe UI", size=24, weight="bold"),
             text_color="#00E676"
         )
@@ -71,18 +71,35 @@ class LectureBreakGuardApp(ctk.CTk):
         )
         subtitle.pack(anchor="w")
 
-        # Live State Pill in Header
+        # Live State Pill & Chai Button in Header
+        header_actions = ctk.CTkFrame(header, fg_color="transparent")
+        header_actions.pack(side="right", padx=16, pady=12)
+
+        btn_chai = ctk.CTkButton(
+            header_actions,
+            text="☕ Buy Me A Chai",
+            font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
+            fg_color="#D97706",
+            hover_color="#B45309",
+            text_color="#FFFFFF",
+            height=38,
+            width=140,
+            corner_radius=8,
+            command=lambda: webbrowser.open("https://buymeachai.ezee.li/Sarthakbroke")
+        )
+        btn_chai.pack(side="right", padx=(10, 0))
+
         self.header_pill = ctk.CTkLabel(
-            header,
+            header_actions,
             text="IDLE",
             font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold"),
             corner_radius=8,
             fg_color="#333338",
             text_color="#FFFFFF",
-            width=150,
+            width=140,
             height=38
         )
-        self.header_pill.pack(side="right", padx=18, pady=12)
+        self.header_pill.pack(side="right")
 
         # 2. Main Content (Two Columns)
         content_frame = ctk.CTkFrame(self, fg_color="transparent")

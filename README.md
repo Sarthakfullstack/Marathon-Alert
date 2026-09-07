@@ -1,5 +1,7 @@
 # 🎓 Marathon Alert (Lecture Break Monitor)
 
+[![Buy Me A Chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
+
 **Marathon Alert** is a desktop application designed for students watching 5+ hour marathon lectures (YouTube streams, coaching batches, recorded marathons).
 
 During long sessions, teachers take unpredictable breaks (saying "5 minutes" but returning in 8 or 12). Instead of staying glued to your chair waiting for them to return, **Marathon Alert** monitors the screen, detects when the teacher walks away, runs a break stopwatch, and immediately alerts you via **loud PC chimes** and **instant phone notifications** the moment the teacher walks back into the frame.
@@ -81,3 +83,12 @@ Study Related/
         ├── icon.png                      # App icon
         └── chime.wav                     # Melodic chime
 ```
+
+---
+
+## ☕ Support & Chai
+
+If this tool saved you from missing a lecture or sitting glued to your desk during a 5-hour marathon, consider buying me a chai!
+
+[![Buy Me A Chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
+
