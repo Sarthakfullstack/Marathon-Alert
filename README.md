@@ -1,94 +1,76 @@
-# 🎓 Marathon Alert (Lecture Break Monitor)
+# marathon alert
 
-[![Buy Me A Chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
+[![buy me a chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
 
-**Marathon Alert** is a desktop application designed for students watching 5+ hour marathon lectures (YouTube streams, coaching batches, recorded marathons).
+bro who actually sits through a 5 hour marathon stream staring at an empty blackboard during breaks. teachers always hit you with "taking a quick 5 min break guys" and then vanish into another dimension for 12 minutes.
 
-During long sessions, teachers take unpredictable breaks (saying "5 minutes" but returning in 8 or 12). Instead of staying glued to your chair waiting for them to return, **Marathon Alert** monitors the screen, detects when the teacher walks away, runs a break stopwatch, and immediately alerts you via **loud PC chimes** and **instant phone notifications** the moment the teacher walks back into the frame.
-
----
-
-## ⚡ Standalone Windows Executable (.exe)
-
-The application has been compiled into a standalone Windows Executable:
-
-📍 **Executable Location**:
-```
-Study Related/Marathon Alert/dist/Marathon Alert/Marathon Alert.exe
-```
-
-You can launch it directly by:
-1. **Desktop Shortcut**: Double-click **`Marathon Alert`** directly on your Windows Desktop (`C:\Users\SarthakIG\Desktop\Marathon Alert.lnk`).
-2. **Direct Executable**: Go to `dist\Marathon Alert\` and double-click **`Marathon Alert.exe`**.
-3. **One-Click Runner**: Double-click **`Launch Marathon Alert (.exe).bat`** in the project root.
+marathon alert watches your screen with computer vision, tracks when your teacher dips, starts a timer, and blows up your phone + pc the exact second they walk back in. go grab food, stretch, do whatever. we got you.
 
 ---
 
-## ✨ Features
+## how to run it (.exe)
 
-- **Teacher-Optimized AI Detection**:
-  - Uses **YOLOv8 Nano** (`yolov8n.pt`) which detects full human bodies and postures.
-  - Unlike simple face detectors that fail when the teacher turns their back to write formulas on the smartboard, YOLO tracks the teacher regardless of facing angle or lighting.
-  - Takes only ~20ms per check on CPU (~1% CPU utilization).
-- **Smart Debounce & Zero False Alarms**:
-  - **Absence Debounce (20s default)**: If the teacher briefly bends down to pick up a pen or steps to the side to grab water, it won't declare a break.
-  - **Return Confirmation (3s default)**: Requires the teacher to be continuously present before sounding alarms, preventing false triggers.
-- **📱 Zero-Setup Mobile Phone Notifications (ntfy.sh)**:
-  - Free, open-source, instant push notifications to your phone with sound and vibration.
-  - No account, login, or API keys required.
-  - Just install the free **ntfy** app on your phone (Android/iOS) or open the web link, enter your topic name, and your phone will ring when the teacher returns.
-- **🔊 PC Chimes & Voice Announcements**:
-  - Multi-tone melodic chime alert.
-  - Built-in Text-to-Speech: *"Teacher is back! Break was 6m 20s. Resume studying."*
-- **✂️ Flexible Target Selection**:
-  - Monitor the **Full Primary Screen** or click **Select Video Area** to draw a box around just the YouTube video player.
-- **⏱️ Live Break Stopwatch**:
-  - Real-time timer showing exactly how long the teacher has been away.
-  - Session history log of all breaks taken today.
+we already compiled this into a standalone windows app so you don't even need to mess with terminal commands or python environments.
+
+location:
+`dist/marathon alert/marathon alert.exe`
+
+ways to launch:
+1. double click the `marathon alert` shortcut sitting right on your desktop
+2. double click `launch marathon alert (.exe).bat`
+3. open `dist/marathon alert/marathon alert.exe` directly
 
 ---
 
-## 📱 Pairing Your Phone (Takes 10 Seconds)
+## what it actually does
 
-1. Launch **`Marathon Alert.exe`**.
-2. You will see your assigned private **Topic Name** (e.g. `marathon-guard-xxxx`).
-3. On your phone:
-   - **Option A (App)**: Install **ntfy** from Google Play Store or Apple App Store, tap `+`, and enter your topic name.
-   - **Option B (Web)**: Click **🔗 Open / Pair Phone** in the app to open the live web listener in your phone browser.
-4. Click **⚡ Test Phone Alert** in Marathon Alert to verify your phone buzzes!
+- real ai person tracking: uses yolov8 nano to detect full human bodies. even if the teacher has their back turned writing 50 lines of equations on the board, it still knows they are there. takes like 1% cpu so your laptop won't sound like a jet engine.
+- no fake alarms (debounce): if the teacher just bends down to pick up a dropped chalk or grabs a sip of water for 5 seconds, it won't panic. requires sustained absence before declaring a break, and 3 seconds of solid presence to confirm they are actually back.
+- zero setup phone alerts (ntfy.sh): free instant push notifications to your phone with sound and vibration. no login, no accounts, no credit cards. you literally just open a link or install the free ntfy app, type your topic name, and your phone buzzes the second break is over.
+- loud pc chime + voice: plays a wake-up chime and speaks "teacher is back" through your pc speakers.
+- screen picker: monitor full screen or click and drag a box around just the youtube video window.
+- live break stopwatch: shows you how long the teacher has been gone and keeps a log of all breaks taken today.
 
 ---
 
-## 📁 Directory Layout
+## pairing your phone in 10 seconds
+
+1. open `marathon alert.exe`
+2. see the topic name on screen (like `marathon-guard-xxxx`)
+3. on your phone, either grab the free `ntfy` app (ios / android) or just click "open / pair phone" in the app to open it in your mobile browser
+4. hit "test phone alert" in the app to make sure your phone vibrates
+5. start monitoring and go chill
+
+---
+
+## repo layout
 
 ```
-Study Related/
-└── Marathon Alert/
-    ├── Launch Marathon Alert (.exe).bat  # Quick runner for the exe
-    ├── dist/
-    │   └── Marathon Alert/
-    │       ├── Marathon Alert.exe        # 🚀 Standalone Compiled Executable
-    │       └── _internal/                # Bundled runtime, models, & libraries
-    ├── main.py                           # Python source entry point
-    ├── gui.py                            # CustomTkinter dashboard
-    ├── detector.py                       # YOLOv8 nano engine
-    ├── capture.py                        # Fast screen capture
-    ├── state_machine.py                  # Break stopwatch & return engine
-    ├── notifier.py                       # ntfy.sh phone push & PC chime
-    ├── region_selector.py                # Drag-to-select video overlay
-    ├── config.py                         # Settings persistence
-    ├── build_exe.py                      # Executable compilation script
-    └── assets/
-        ├── icon.ico                      # Windows multi-resolution icon
-        ├── icon.png                      # App icon
-        └── chime.wav                     # Melodic chime
+marathon alert/
+├── launch marathon alert (.exe).bat
+├── dist/
+│   └── marathon alert/
+│       ├── marathon alert.exe
+│       └── _internal/
+├── main.py
+├── gui.py
+├── detector.py
+├── capture.py
+├── state_machine.py
+├── notifier.py
+├── region_selector.py
+├── config.py
+├── build_exe.py
+└── assets/
+    ├── icon.ico
+    ├── icon.png
+    └── chime.wav
 ```
 
 ---
 
-## ☕ Support & Chai
+## support / buy me a chai
 
-If this tool saved you from missing a lecture or sitting glued to your desk during a 5-hour marathon, consider buying me a chai!
+if this saved you from missing a lecture or sitting like a statue in your chair for 10 minutes waiting for sir to return, consider buying me a chai:
 
-[![Buy Me A Chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
-
+[![buy me a chai](https://buymeachai.ezee.li/assets/images/buymeachai-button.png)](https://buymeachai.ezee.li/Sarthakbroke)
