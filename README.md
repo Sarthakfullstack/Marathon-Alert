@@ -1,66 +1,71 @@
 # Marathon Alert
 
-Ever sit through a “quick five-minute break” that somehow turns into twelve minutes? Marathon Alert watches the screen for you, notices when the teacher leaves and comes back, and sends an alert when the break is over.
+A Windows desktop computer-vision monitor built with Python and YOLOv8 (`yolov8n.pt`) that watches a selected region of your screen, tracks when a person leaves and returns, and triggers desktop audio and optional phone notifications.
 
-It is a Windows desktop tool built with Python, YOLOv8, and computer vision. Go grab water, stretch, or touch grass — the app has the screen covered.
+---
 
-## What it does
+## Features
 
-- Detects whether a person is present in a selected part of the screen.
-- Uses a short debounce window so a quick movement does not trigger a fake alarm.
-- Starts a break timer when the monitored person leaves.
-- Plays a PC chime and says **“teacher is back”** when they return.
-- Sends optional phone notifications through [ntfy](https://ntfy.sh/) without requiring an account.
-- Lets you monitor the full screen or select only the video/board area.
-- Keeps a log of breaks during the current session.
+- Monitors either the full screen or a custom cropped screen region.
+- Uses a debounce window so brief occlusions or quick movements do not trigger false alerts.
+- Tracks break duration from the moment the monitored person leaves frame.
+- Plays a desktop chime and voice alert when presence is detected again.
+- Sends optional mobile push notifications via [ntfy](https://ntfy.sh/) with no account required.
+- Logs break intervals during the active monitoring session.
 
-## Run the Windows app
+---
 
-A compiled build can be launched with one of these options:
+## Running on Windows
 
-1. Open the desktop shortcut, if you created one.
-2. Run `Launch Marathon Alert (.exe).bat`.
-3. Open the executable from the `dist/marathon alert/` folder.
+If using the packaged build:
 
-If you are running from source:
+1. Launch via `Launch Marathon Alert (.exe).bat` or from `dist/marathon alert/`.
+2. Optionally create a desktop shortcut via `create_shortcut.py`.
+
+To run from source:
 
 ```bash
-git clone https://github.com/Sarthakbotmfs/Marathon-Alert.git
+git clone https://github.com/Sarthakfullstack/Marathon-Alert.git
 cd Marathon-Alert
 pip install -r requirements.txt
 python main.py
 ```
 
-> The YOLOv8 model file is included in the repository. On slower laptops, detection speed may vary depending on the capture area and resolution.
+> `yolov8n.pt` is included in the repository. Detection frame rate depends on CPU speed and the size of the selected capture region.
 
-## Pair phone alerts
+---
 
-1. Open Marathon Alert.
-2. Copy the topic shown in the app.
-3. Open that topic in the free ntfy app or in a mobile browser.
-4. Use **Test phone alert** to check the connection.
-5. Start monitoring.
+## Phone Notification Setup (ntfy)
 
-Do not use a topic name that contains personal information. Anyone who knows a public ntfy topic can potentially send messages to it.
+1. Open Marathon Alert and copy the generated ntfy topic.
+2. Subscribe to that topic in the ntfy mobile app or web client.
+3. Click **Test phone alert** to verify delivery before starting monitoring.
 
-## Project layout
+Avoid using personal identifiers in your topic name, as public ntfy topics can be read or posted to by anyone who knows the topic string.
+
+---
+
+## Project Layout
 
 ```text
-├── main.py                    # App entry point
-├── gui.py                     # Main interface
-├── capture.py                 # Screen capture and region selection
-├── detector.py                # YOLOv8 person detection
-├── state_machine.py           # Break/presence state handling
-├── notifier.py                # PC and phone notifications
-├── config.py                  # Saved settings
-├── test_integration.py        # Integration checks
-└── assets/                    # Icons and notification sound
+├── main.py                  # Application entry point
+├── gui.py                   # Desktop UI
+├── capture.py               # Screen capture and region selection
+├── detector.py              # YOLOv8 person detection
+├── state_machine.py         # Break/presence state transitions
+├── notifier.py              # Desktop audio and ntfy notifications
+├── config.py                # Persisted user settings
+├── test_integration.py      # Integration tests
+├── yolov8n.pt               # Pretrained YOLOv8 nano weights
+└── assets/                  # Icons and alert audio
 ```
 
-## License and feedback
+---
 
-If this saves you from staring at an empty board during a “five-minute” break, consider supporting the project with a chai: [Buy Me a Chai](https://buymeachai.ezee.li/Sarthakbroke).
+## Support & Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/Sarthakbotmfs/Marathon-Alert/issues).
+Built by [Sarthak Tiwari](https://github.com/Sarthakfullstack). Open an issue on [GitHub Issues](https://github.com/Sarthakfullstack/Marathon-Alert/issues) for bugs or feature requests.
 
-Built by [Sarthak Tiwari](https://github.com/Sarthakbotmfs).
+<a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer">
+  <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="180">
+</a>
